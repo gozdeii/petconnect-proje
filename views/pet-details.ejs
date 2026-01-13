@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<div class="card mb-3">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="<%= pet.image %>" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h2 class="card-title"><%= pet.name %></h2>
+        <p class="card-text"><%= pet.desc %></p>
+        <p class="card-text"><small class="text-muted"><%= pet.age %> yaşında, <%= pet.type %></small></p>
+        
+        <hr>
+        <h5>Sahiplenmek için Başvur</h5>
+        <form action="/apply" method="POST">
+            <input type="hidden" name="petId" value="<%= pet.id %>">
+            <input type="hidden" name="petName" value="<%= pet.name %>">
+            <div class="mb-3">
+                <label>Neden sahiplenmek istiyorsunuz?</label>
+                <textarea name="note" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Başvuruyu Gönder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

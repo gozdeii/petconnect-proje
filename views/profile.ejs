@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<h2>Merhaba, <%= user.fullname %></h2>
+<p class="lead">Başvurularının durumunu buradan takip edebilirsin.</p>
+
+<div class="row mt-4">
+    <% if(myApps.length > 0) { %>
+        <% myApps.forEach(app => { %>
+            <div class="col-md-4">
+                <div class="card border-<%= app.status=='Onaylandı'?'success':(app.status=='Reddedildi'?'danger':'warning') %> mb-3">
+                    <div class="card-header">Başvuru: <%= app.petName %></div>
+                    <div class="card-body">
+                        <h5 class="card-title">Durum: <%= app.status %></h5>
+                        <p class="card-text">Gönderdiğin Not: <%= app.note %></p>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="alert alert-info">Henüz bir başvurunuz bulunmuyor.</div>
+    <% } %>
+</div>
+<%- include('partials/footer') %>

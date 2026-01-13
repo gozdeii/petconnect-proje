@@ -1,0 +1,94 @@
+<%- include('partials/header') %>
+
+<div class="p-5 mb-5 rounded-3 text-center shadow-sm position-relative overflow-hidden" 
+     style="background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%); border: 1px solid #ffc0cb;">
+    
+    <div class="container-fluid py-3 position-relative" style="z-index: 2;">
+        <h1 class="display-4 fw-bold text-primary mb-3">
+            <i class="fa-solid fa-heart me-2"></i>Yeni Dostun Seni Bekliyor!
+        </h1>
+        <p class="col-md-8 fs-5 mx-auto text-muted mb-4">
+            Barınaktaki minik dostlarımıza sıcak bir yuva olmaya hazır mısın?
+            Onların hayatını değiştir, kendi dünyanı güzelleştir.
+        </p>
+        <a href="#pet-list" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm">
+            Dostlarımızı Gör <i class="fa-solid fa-paw ms-2"></i>
+        </a>
+    </div>
+    
+    <i class="fa-solid fa-paw text-primary position-absolute opacity-25" style="top: 10%; left: 5%; font-size: 5rem;"></i>
+    <i class="fa-solid fa-cat text-primary position-absolute opacity-25" style="bottom: 10%; right: 5%; font-size: 6rem;"></i>
+</div>
+
+<div class="row mb-5" id="pet-list">
+    <div class="col-12 text-center">
+        <div class="btn-group shadow-sm rounded-pill" role="group">
+            <button type="button" class="btn btn-outline-primary active px-4">Tümü</button>
+            <button type="button" class="btn btn-outline-primary px-4">Kediler <i class="fa-solid fa-cat"></i></button>
+            <button type="button" class="btn btn-outline-primary px-4">Köpekler <i class="fa-solid fa-dog"></i></button>
+        </div>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    
+    <% if (pets.length > 0) { %>
+        <% pets.forEach(pet => { %>
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 <%= pet.status === 'Sahiplenildi' ? 'opacity-75 bg-light' : '' %>">
+                    
+                    <div class="position-relative" style="height: 250px; overflow: hidden; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                        <img src="<%= pet.image %>" class="card-img-top w-100 h-100 object-fit-cover" 
+                             alt="<%= pet.name %>"
+                             style="<%= pet.status === 'Sahiplenildi' ? 'filter: grayscale(100%);' : '' %> transition: transform 0.3s ease;">
+                        
+                        <% if (pet.status === 'Sahiplenildi') { %>
+                            <div class="position-absolute top-50 start-50 translate-middle badge bg-danger fs-4 shadow-lg border border-white" 
+                                 style="transform: translate(-50%, -50%) rotate(-10deg) !important; padding: 10px 20px; z-index: 10;">
+                                YUVA BULDU 🏠
+                            </div>
+                        <% } %>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="card-title fw-bold text-dark mb-0"><%= pet.name %></h4>
+                            <span class="badge bg-<%= pet.type === 'kedi' ? 'warning' : 'info' %> rounded-pill text-dark">
+                                <%= pet.type === 'kedi' ? 'Kedi 🐱' : 'Köpek 🐶' %>
+                            </span>
+                        </div>
+                        
+                        <p class="card-text text-muted small mb-2">
+                            <i class="fa-regular fa-clock me-1"></i> <%= pet.age %> Yaşında
+                            <% if (pet.gender) { %> | <%= pet.gender %> <% } %>
+                        </p>
+                        
+                        <p class="card-text text-secondary"><%= pet.desc.substring(0, 90) %>...</p>
+                    </div>
+                    
+                    <div class="card-footer bg-transparent border-top-0 pb-4 px-3">
+                        <% if (pet.status === 'Sahiplenildi') { %>
+                            <button class="btn btn-secondary w-100 rounded-pill" disabled>
+                                <i class="fa-solid fa-house-circle-check me-2"></i>Sahiplenildi
+                            </button>
+                        <% } else { %>
+                            <a href="/pet/<%= pet.id %>" class="btn btn-primary w-100 rounded-pill fw-bold">
+                                Detayları Gör & Sahiplen <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="col-12 text-center py-5">
+            <div class="alert alert-info shadow-sm rounded-pill d-inline-block px-5">
+                <i class="fa-solid fa-info-circle me-2"></i>
+                Henüz sisteme eklenmiş bir can dostumuz bulunmuyor.
+            </div>
+        </div>
+    <% } %>
+
+</div>
+
+<%- include('partials/footer') %>

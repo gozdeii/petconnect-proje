@@ -1,0 +1,157 @@
+<%- include('partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold"><i class="fa-solid fa-user-shield me-2"></i>Yönetici Paneli</h2>
+    <span class="badge bg-secondary rounded-pill p-2">Admin: <%= user.fullname %></span>
+</div>
+
+<div class="row">
+    
+    <div class="col-md-4 mb-4">
+        <div class="card shadow border-0 h-100">
+            <div class="card-header bg-primary text-white fw-bold">
+                <i class="fa-solid fa-plus me-2"></i>Yeni Dost Ekle
+            </div>
+            <div class="card-body bg-white">
+                <form action="/admin/add-pet" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">İsim</label>
+                        <input type="text" name="name" class="form-control rounded-pill" placeholder="Örn: Pamuk" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Tür</label>
+                        <select name="type" class="form-select rounded-pill">
+                            <option value="kedi">Kedi 🐱</option>
+                            <option value="köpek">Köpek 🐶</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Yaş</label>
+                        <input type="number" name="age" class="form-control rounded-pill" placeholder="Örn: 2" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Açıklama / Hikaye</label>
+                        <textarea name="desc" class="form-control rounded-3" rows="3" placeholder="Karakteri nasıl?"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label small text-muted">Fotoğraf</label>
+                        <input type="file" name="image" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 rounded-pill fw-bold">
+                        <i class="fa-solid fa-save me-2"></i>Sisteme Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        
+        <div class="card shadow border-0 mb-4">
+            <div class="card-header bg-white text-primary fw-bold border-bottom">
+                <i class="fa-solid fa-envelope-open-text me-2"></i>Gelen Sahiplenme Başvuruları
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Aday Bilgisi</th>
+                                <th>Hayvan</th>
+                                <th style="width: 35%;">Adayın Notu</th>
+                                <th>Durum</th>
+                                <th class="text-end pe-3">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (applications.length > 0) { %>
+                                <% applications.forEach(app => { %>
+                                <tr class="<%= app.status === 'Beklemede' ? 'table-warning' : '' %>">
+                                    <td class="ps-3">
+                                        <div class="fw-bold"><%= app.userName %></div>
+                                        <div class="small text-muted"><%= app.userEmail %></div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info text-dark"><%= app.petName %></span>
+                                    </td>
+                                    <td>
+                                        <div class="p-2 bg-light rounded border small fst-italic text-secondary">
+                                            "<%= app.note %>"
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <% if(app.status === 'Onaylandı') { %>
+                                            <span class="badge bg-success rounded-pill"><i class="fa-solid fa-check me-1"></i>Onaylandı</span>
+                                        <% } else if(app.status === 'Beklemede') { %>
+                                            <span class="badge bg-warning text-dark rounded-pill"><i class="fa-regular fa-clock me-1"></i>Beklemede</span>
+                                        <% } else { %>
+                                            <span class="badge bg-danger rounded-pill">Reddedildi</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="text-end pe-3">
+                                        <% if(app.status === 'Beklemede') { %>
+                                            <form action="/admin/app-status/<%= app.id %>" method="POST" class="d-inline-block">
+                                                <button name="status" value="Onaylandı" class="btn btn-sm btn-success rounded-circle" title="Onayla" style="width: 32px; height: 32px;">
+                                                    <i class="fa-solid fa-check"></i>
+                                                </button>
+                                                <button name="status" value="Reddedildi" class="btn btn-sm btn-danger rounded-circle" title="Reddet" style="width: 32px; height: 32px;">
+                                                    <i class="fa-solid fa-xmark"></i>
+                                                </button>
+                                            </form>
+                                        <% } else { %>
+                                            <span class="text-muted small"><i class="fa-solid fa-lock"></i></span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">Henüz başvuru yok.</td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="card-header bg-white text-danger fw-bold border-bottom">
+                <i class="fa-solid fa-trash-can me-2"></i>Mevcut Hayvanları Yönet
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <% if (pets.length > 0) { %>
+                        <% pets.forEach(p => { %>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <img src="<%= p.image %>" class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;">
+                                    <strong><%= p.name %></strong> 
+                                    <span class="text-muted small ms-1">(<%= p.type %>)</span>
+                                    <% if (p.status === 'Sahiplenildi') { %>
+                                        <span class="badge bg-secondary ms-2">Yuva Buldu</span>
+                                    <% } %>
+                                </div>
+                                <form action="/admin/delete-pet/<%= p.id %>" method="POST" onsubmit="return confirm('Bu kaydı silmek istediğinize emin misiniz?');">
+                                    <button class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        Sil <i class="fa-solid fa-trash ms-1"></i>
+                                    </button>
+                                </form>
+                            </li>
+                        <% }) %>
+                    <% } else { %>
+                        <p class="text-muted text-center mb-0">Listelenecek hayvan yok.</p>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<%- include('partials/footer') %>

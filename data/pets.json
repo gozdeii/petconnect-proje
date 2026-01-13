@@ -1,0 +1,11 @@
+[
+  {
+    "id": "c6e89709-c3af-4d34-b84b-ff1f9c0ab8a6",
+    "name": "Tarçın",
+    "type": "kedi",
+    "age": "1",
+    "desc": "Sakin, uyumayı sever.",
+    "image": "/uploads/1768312991124.jpg",
+    "status": "Sahiplenildi"
+  }
+]

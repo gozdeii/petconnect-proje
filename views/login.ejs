@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-5">
+        
+        <% if(error) { %> 
+            <div class="alert alert-danger text-center border-0 shadow-sm rounded-pill mb-4"><%= error %></div> 
+        <% } %>
+
+        <div class="login-container text-center">
+            
+            <div id="login-form">
+                <h2 class="fw-bold text-primary mb-4">Giriş Yap</h2>
+                <form action="/login" method="POST">
+                    <div class="form-floating mb-3">
+                        <input type="email" name="email" class="form-control rounded-pill" id="loginEmail" placeholder="name@example.com" required>
+                        <label for="loginEmail">E-posta Adresi</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" name="password" class="form-control rounded-pill" id="loginPass" placeholder="Password" required>
+                        <label for="loginPass">Şifre</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill mb-3">Giriş Yap</button>
+                </form>
+                <p class="text-muted">
+                    Hesabınız yok mu? 
+                    <a href="javascript:void(0);" onclick="toggleForms()" class="text-primary fw-bold text-decoration-none">Hemen Kayıt Ol</a>
+                </p>
+            </div>
+
+            <div id="register-form" style="display: none;">
+                <h2 class="fw-bold text-primary mb-4">Aramıza Katıl</h2>
+                <form action="/register" method="POST">
+                    <div class="form-floating mb-2">
+                        <input type="text" name="fullname" class="form-control rounded-pill" placeholder="Ad Soyad" required>
+                        <label>İsim Soyisim</label>
+                    </div>
+                    
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <input type="number" name="age" class="form-control rounded-pill" placeholder="Yaş" required>
+                                <label>Yaş</label>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-floating">
+                                <select name="gender" class="form-select rounded-pill" required>
+                                    <option value="Kadın">Kadın</option>
+                                    <option value="Erkek">Erkek</option>
+                                    <option value="Belirtmek İstemiyorum">Diğer</option>
+                                </select>
+                                <label>Cinsiyet</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-floating mb-2">
+                        <input type="email" name="email" class="form-control rounded-pill" placeholder="Email" required>
+                        <label>E-posta</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" name="password" class="form-control rounded-pill" placeholder="Şifre" required>
+                        <label>Şifre</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill mb-3">Kayıt Ol</button>
+                </form>
+                <p class="text-muted">
+                    Zaten hesabınız var mı? 
+                    <a href="javascript:void(0);" onclick="toggleForms()" class="text-primary fw-bold text-decoration-none">Giriş Yap</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleForms() {
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        
+        if (loginForm.style.display === 'none') {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        } else {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        }
+    }
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,67 @@
+/* GENEL AYARLAR */
+body {
+    background-color: #ede5e8; /* LavenderBlush - Çok açık pembe arka plan */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #5a5a5a;
+}
+
+/* NAVBAR (ÜST MENÜ) PEMBE OLSUN */
+.bg-primary {
+    background-color: #e076ab !important; /* HotPink */
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%) !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 1.5rem;
+}
+
+/* BUTONLAR */
+.btn-primary {
+    background-color: #ff69b4;
+    border-color: #ff69b4;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #ff1493; /* DeepPink */
+    border-color: #ff1493;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: #ff69b4;
+    border-color: #ff69b4;
+}
+
+.btn-outline-primary:hover, .btn-outline-primary.active {
+    background-color: #ff69b4;
+    border-color: #ff69b4;
+    color: white;
+}
+
+/* KARTLAR VE GÖLGELER */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15); /* Pembe gölge */
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.25);
+}
+
+/* GİRİŞ EKRANI ÖZEL */
+.login-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.text-primary {
+    color: #ff1493 !important;
+}
